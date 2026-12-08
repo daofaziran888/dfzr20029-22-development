@@ -22,13 +22,17 @@ async function refresh() {
     (el, row) => {
       const text = document.createElement("p");
       text.textContent = row.text;
+      const meta = document.createElement("small");
+      meta.textContent = row.batch_id
+        ? `编号 #${row.id} · 批次#${row.batch_id} 第${row.line_no}行`
+        : `编号 #${row.id} · 单条送审`;
       const open = document.createElement("button");
       open.className = "secondary";
       open.textContent = row.reviewed
         ? `查看复核 · ${row.reviewed}`
         : `复核 · ${row.suggested || "待判断"}`;
       open.onclick = () => select(row);
-      el.append(text, open);
+      el.append(meta, text, open);
     },
     "尚无反馈。",
   );

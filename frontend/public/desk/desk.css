@@ -31,6 +31,14 @@ header {
 header a {
   float: right;
 }
+.head-nav {
+  float: right;
+  display: flex;
+  gap: 14px;
+}
+.head-nav a {
+  float: none;
+}
 h1 {
   font-size: clamp(26px, 5vw, 44px);
   line-height: 1.18;
@@ -139,6 +147,10 @@ summary {
     float: none;
     display: block;
     margin-bottom: 12px;
+  }
+  .head-nav {
+    float: none;
+    display: block;
   }
   section {
     border-radius: 12px;
